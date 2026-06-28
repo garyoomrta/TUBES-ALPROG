@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PROJEKALPROGDRAFT.Views.AnimatedBlueBackground"
+             BackgroundColor="#1C2B48"
+             InputTransparent="True">
+
+    <AbsoluteLayout>
+
+        <BoxView x:Name="BlobOne"
+                 Color="#338EB1D1"
+                 CornerRadius="150"
+                 Opacity="0.65"
+                 AbsoluteLayout.LayoutBounds="0.05,0.10,280,280"
+                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+        <BoxView x:Name="BlobTwo"
+                 Color="#26A7C7E7"
+                 CornerRadius="130"
+                 Opacity="0.55"
+                 AbsoluteLayout.LayoutBounds="0.95,0.18,240,240"
+                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+        <BoxView x:Name="BlobThree"
+                 Color="#2AC4D8E5"
+                 CornerRadius="120"
+                 Opacity="0.45"
+                 AbsoluteLayout.LayoutBounds="0.18,0.88,220,220"
+                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+        <BoxView x:Name="BlobFour"
+                 Color="#18E8ECEF"
+                 CornerRadius="170"
+                 Opacity="0.35"
+                 AbsoluteLayout.LayoutBounds="0.92,0.90,320,320"
+                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+        <BoxView x:Name="SmallShapeOne"
+                 Color="#55A7C7E7"
+                 CornerRadius="35"
+                 Opacity="0.35"
+                 Rotation="25"
+                 AbsoluteLayout.LayoutBounds="0.72,0.08,70,70"
+                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+        <BoxView x:Name="SmallShapeTwo"
+                 Color="#448EB1D1"
+                 CornerRadius="30"
+                 Opacity="0.35"
+                 Rotation="-15"
+                 AbsoluteLayout.LayoutBounds="0.12,0.55,60,60"
+                 AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+    </AbsoluteLayout>
+
+</ContentView>

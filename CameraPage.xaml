@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:cv="clr-namespace:Camera.MAUI;assembly=Camera.MAUI"
+             x:Class="PROJEKALPROGDRAFT.CameraPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#124483">
+
+    <Grid>
+
+        <!-- BACKGROUND GRADIENT ONLY -->
+        <Grid>
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#124483" Offset="0.0" />
+                    <GradientStop Color="#177CC4" Offset="0.45" />
+                    <GradientStop Color="#51ABC9" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+        </Grid>
+
+        <ScrollView>
+            <Grid Padding="34,40,34,34"
+                  MinimumHeightRequest="820">
+
+                <VerticalStackLayout Spacing="24"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     MaximumWidthRequest="560">
+
+                    <!-- HEADER -->
+                    <VerticalStackLayout Spacing="4"
+                                         HorizontalOptions="Center">
+
+                        <Label Text="BUILD SAFE"
+                               FontFamily="LeagueSpartan"
+                               FontSize="44"
+                               FontAttributes="Bold"
+                               TextColor="#EFECD1"
+                               CharacterSpacing="2"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label x:Name="TitleLabel"
+                               Text="VERIFIKASI WAJAH"
+                               FontFamily="LeagueSpartan"
+                               FontSize="32"
+                               TextColor="#FFFFFF"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="Arahkan wajah ke kamera untuk proses autentikasi"
+                               FontFamily="Poppins"
+                               FontSize="14"
+                               TextColor="#F7F4E5"
+                               Opacity="0.92"
+                               HorizontalTextAlignment="Center"
+                               Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- CAMERA CARD -->
+                    <Border BackgroundColor="#95EFECD1"
+                            Stroke="#AEE4F3"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 34"
+                            Padding="28"
+                            HorizontalOptions="Center">
+
+                        <Border.Shadow>
+                            <Shadow Brush="#51ABC9"
+                                    Offset="0,0"
+                                    Radius="34"
+                                    Opacity="0.55" />
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="18"
+                                             HorizontalOptions="Center">
+
+                            <!-- CAMERA PREVIEW -->
+                            <Border BackgroundColor="#70FFFFFF"
+                                    Stroke="#51ABC9"
+                                    StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 26"
+                                    HeightRequest="330"
+                                    WidthRequest="330"
+                                    HorizontalOptions="Center">
+
+                                <Border.Shadow>
+                                    <Shadow Brush="#B7E9F4"
+                                            Offset="0,0"
+                                            Radius="18"
+                                            Opacity="0.38" />
+                                </Border.Shadow>
+
+                                <AbsoluteLayout x:Name="CameraSurface"
+                                                WidthRequest="330"
+                                                HeightRequest="330"
+                                                IsClippedToBounds="True">
+
+                                    <cv:CameraView x:Name="cameraView"
+                                                   AbsoluteLayout.LayoutBounds="0,0,1,1"
+                                                   AbsoluteLayout.LayoutFlags="All"
+                                                   CamerasLoaded="CameraView_CamerasLoaded"
+                                                   AutoSnapShotSeconds="0"
+                                                   AutoSnapShotAsImageSource="False"/>
+
+                                    <!-- Kotak wajah: lancip, tipis, 1:1 -->
+                                    <Border x:Name="FaceBox"
+                                            Stroke="#64F27A"
+                                            StrokeThickness="1.5"
+                                            StrokeShape="Rectangle"
+                                            BackgroundColor="Transparent"
+                                            InputTransparent="True"
+                                            IsVisible="False"
+                                            AbsoluteLayout.LayoutBounds="0,0,0,0"
+                                            AbsoluteLayout.LayoutFlags="None"/>
+
+                                    <BoxView x:Name="ScanLine"
+                                             Color="#AEE4F3"
+                                             HeightRequest="2"
+                                             WidthRequest="240"
+                                             Opacity="0.75"
+                                             IsVisible="False"
+                                             AbsoluteLayout.LayoutBounds="45,35,240,2"
+                                             AbsoluteLayout.LayoutFlags="None"/>
+                                </AbsoluteLayout>
+                            </Border>
+
+                            <!-- STATUS -->
+                            <Border BackgroundColor="#55FFFFFF"
+                                    Stroke="#AEE4F3"
+                                    StrokeThickness="1.5"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="14,10"
+                                    HorizontalOptions="Fill">
+
+                                <Label x:Name="TrackingStatusLabel"
+                                       Text="MENUNGGU WAJAH..."
+                                       FontFamily="Poppins"
+                                       FontSize="13"
+                                       TextColor="#124483"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center"/>
+                            </Border>
+
+                            <!-- SUCCESS BOX -->
+                            <Border x:Name="SuccessBox"
+                                    BackgroundColor="#70FFFFFF"
+                                    Stroke="#10B981"
+                                    StrokeThickness="1.5"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="15"
+                                    IsVisible="False"
+                                    HorizontalOptions="Fill">
+
+                                <Label x:Name="SuccessLabel"
+                                       Text="WAJAH TERDAFTAR!"
+                                       FontFamily="Poppins"
+                                       FontSize="14"
+                                       TextColor="#124483"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap"/>
+                            </Border>
+
+                            <!-- ACTION BUTTON -->
+                            <Button x:Name="BtnMulaiKenali"
+                                    Text="MULAI KENALI"
+                                    FontFamily="LeagueSpartan"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="#FFFFFF"
+                                    HeightRequest="56"
+                                    CornerRadius="21"
+                                    BorderWidth="2"
+                                    BorderColor="#E9F8FC"
+                                    Margin="0,4,0,0"
+                                    Clicked="OnMulaiKenaliClicked">
+
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0"
+                                                         EndPoint="1,0">
+                                        <GradientStop Color="#177CC4" Offset="0.0" />
+                                        <GradientStop Color="#51ABC9" Offset="0.55" />
+                                        <GradientStop Color="#7CCBE0" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Button.Background>
+
+                                <Button.Shadow>
+                                    <Shadow Brush="#51ABC9"
+                                            Offset="0,0"
+                                            Radius="18"
+                                            Opacity="0.58" />
+                                </Button.Shadow>
+                            </Button>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- FOOTER -->
+                    <VerticalStackLayout Spacing="4"
+                                         HorizontalOptions="Center"
+                                         Margin="0,4,0,0">
+
+                        <Label Text="Face Recognition Access"
+                               FontFamily="Poppins"
+                               FontSize="13"
+                               TextColor="#EFECD1"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="BUILD-SAFE Structural Monitoring System"
+                               FontFamily="Poppins"
+                               FontSize="12"
+                               TextColor="#F7F4E5"
+                               Opacity="0.88"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

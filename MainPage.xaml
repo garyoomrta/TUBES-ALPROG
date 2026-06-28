@@ -1,0 +1,327 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PROJEKALPROGDRAFT.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#124483">
+
+    <Grid>
+
+        <!-- BACKGROUND GRADIENT ONLY -->
+        <Grid>
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#124483" Offset="0.0" />
+                    <GradientStop Color="#177CC4" Offset="0.45" />
+                    <GradientStop Color="#51ABC9" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+        </Grid>
+        
+        <!-- MAIN CONTENT -->
+        <Grid RowDefinitions="Auto,*,Auto"
+              Padding="34,34,34,0">
+
+            <!-- HEADER -->
+            <VerticalStackLayout Grid.Row="0"
+                                 Spacing="2"
+                                 HorizontalOptions="Center"
+                                 Margin="0,12,0,8">
+
+                <Label Text="BUILD SAFE"
+                       FontFamily="LeagueSpartan"
+                       FontSize="48"
+                       FontAttributes="Bold"
+                       TextColor="#EFECD1"
+                       CharacterSpacing="2"
+                       HorizontalTextAlignment="Center" />
+
+                <Label Text="Periksa Status Kelayakan Apartemenmu!"
+                       FontFamily="LeagueSpartan"
+                       FontSize="34"
+                       FontAttributes="Bold"
+                       TextColor="#F7F4E5"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- LOGIN AREA -->
+            <ScrollView Grid.Row="1">
+                <Grid MinimumHeightRequest="690"
+                      Padding="0,20,0,20">
+
+                    <Border x:Name="MainContent"
+                            WidthRequest="520"
+                            MaximumWidthRequest="560"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Padding="36,32"
+                            BackgroundColor="#95EFECD1"
+                            Stroke="#AEE4F3"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 34">
+
+                        <Border.Shadow>
+                            <Shadow Brush="#51ABC9"
+                                    Offset="0,0"
+                                    Radius="34"
+                                    Opacity="0.55" />
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="18">
+
+                            <VerticalStackLayout Spacing="8"
+                                                 HorizontalOptions="Center">
+
+                                <Label Text="Welcome Back"
+                                       FontFamily="LeagueSpartan"
+                                       FontSize="38"
+                                       FontAttributes="Bold"
+                                       TextColor="#124483"
+                                       HorizontalTextAlignment="Center" />
+
+                                <Label Text="Silakan login untuk mengakses sistem"
+                                       FontFamily="Poppins"
+                                       FontSize="14"
+                                       TextColor="#2E618F"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+
+                            <!-- USERNAME -->
+                            <VerticalStackLayout Spacing="7">
+                                <Label Text="Username"
+                                       FontFamily="Poppins"
+                                       FontSize="13"
+                                       TextColor="#124483" />
+
+                                <Border BackgroundColor="#70FFFFFF"
+                                        Stroke="#51ABC9"
+                                        StrokeThickness="2"
+                                        StrokeShape="RoundRectangle 15"
+                                        Padding="16,5">
+
+                                    <Border.Shadow>
+                                        <Shadow Brush="#B7E9F4"
+                                                Offset="0,0"
+                                                Radius="14"
+                                                Opacity="0.30" />
+                                    </Border.Shadow>
+
+                                    <Entry x:Name="UsernameEntry"
+                                           Placeholder="Masukkan username"
+                                           PlaceholderColor="#6C92AE"
+                                           TextColor="#124483"
+                                           FontFamily="Poppins"
+                                           FontSize="15"
+                                           BackgroundColor="Transparent" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- PASSWORD -->
+                            <VerticalStackLayout Spacing="7">
+                                <Label Text="Password"
+                                       FontFamily="Poppins"
+                                       FontSize="13"
+                                       TextColor="#124483" />
+
+                                <Border BackgroundColor="#70FFFFFF"
+                                        Stroke="#51ABC9"
+                                        StrokeThickness="2"
+                                        StrokeShape="RoundRectangle 15"
+                                        Padding="16,5">
+
+                                    <Border.Shadow>
+                                        <Shadow Brush="#B7E9F4"
+                                                Offset="0,0"
+                                                Radius="14"
+                                                Opacity="0.30" />
+                                    </Border.Shadow>
+
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          ColumnSpacing="10">
+
+                                        <Entry x:Name="PasswordEntry"
+                                               Grid.Column="0"
+                                               Placeholder="Masukkan password"
+                                               PlaceholderColor="#6C92AE"
+                                               TextColor="#124483"
+                                               FontFamily="Poppins"
+                                               FontSize="15"
+                                               BackgroundColor="Transparent"
+                                               IsPassword="True" />
+
+                                        <Label Grid.Column="1"
+                                               Text="◉"
+                                               FontSize="18"
+                                               TextColor="#177CC4"
+                                               VerticalOptions="Center">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnTogglePasswordTapped" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- ROLE -->
+                            <VerticalStackLayout Spacing="7">
+                                <Label Text="Role"
+                                       FontFamily="Poppins"
+                                       FontSize="13"
+                                       TextColor="#124483" />
+
+                                <Border BackgroundColor="#70FFFFFF"
+                                        Stroke="#51ABC9"
+                                        StrokeThickness="2"
+                                        StrokeShape="RoundRectangle 15"
+                                        Padding="16,7">
+
+                                    <Border.Shadow>
+                                        <Shadow Brush="#B7E9F4"
+                                                Offset="0,0"
+                                                Radius="14"
+                                                Opacity="0.30" />
+                                    </Border.Shadow>
+
+                                    <Picker x:Name="RolePicker"
+                                            Title="Pilih role"
+                                            TitleColor="#6C92AE"
+                                            TextColor="#124483"
+                                            FontFamily="Poppins"
+                                            FontSize="15"
+                                            BackgroundColor="Transparent">
+                                        <Picker.Items>
+                                            <x:String>PENGHUNI</x:String>
+                                            <x:String>STAFF</x:String>
+                                            <x:String>TEKNISI</x:String>
+                                        </Picker.Items>
+                                    </Picker>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Label Text="Lupa password?"
+                                   FontFamily="Poppins"
+                                   FontSize="13"
+                                   TextColor="#124483"
+                                   Margin="0,2,0,0" />
+
+                            <!-- LOGIN BUTTON -->
+                            <Button Text="Login"
+                                    FontFamily="LeagueSpartan"
+                                    FontSize="22"
+                                    FontAttributes="Bold"
+                                    TextColor="#FFFFFF"
+                                    HeightRequest="58"
+                                    CornerRadius="23"
+                                    BorderWidth="2"
+                                    BorderColor="#E9F8FC"
+                                    Margin="0,2,0,0"
+                                    Clicked="OnLoginClicked">
+
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0"
+                                                         EndPoint="1,0">
+                                        <GradientStop Color="#177CC4" Offset="0.0" />
+                                        <GradientStop Color="#51ABC9" Offset="0.55" />
+                                        <GradientStop Color="#7CCBE0" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Button.Background>
+
+                                <Button.Shadow>
+                                    <Shadow Brush="#51ABC9"
+                                            Offset="0,0"
+                                            Radius="20"
+                                            Opacity="0.62" />
+                                </Button.Shadow>
+                            </Button>
+
+                            <Label Text="Belum punya akun?"
+                                   FontFamily="Poppins"
+                                   FontSize="13"
+                                   TextColor="#124483"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,3,0,0" />
+
+                            <!-- REGISTER BUTTON -->
+                            <Button Text="DAFTAR BARU"
+                                    FontFamily="LeagueSpartan"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#124483"
+                                    HeightRequest="50"
+                                    CornerRadius="18"
+                                    BorderWidth="2"
+                                    BorderColor="#124483"
+                                    BackgroundColor="#55FFFFFF"
+                                    Clicked="OnRegisterClicked" />
+
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </ScrollView>
+
+            <!-- FOOTER -->
+            <Border Grid.Row="2"
+                    HeightRequest="120"
+                    Margin="-34,0,-34,0"
+                    BackgroundColor="#85EFECD1"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18,18,0,0"
+                    Padding="26,10">
+
+                <VerticalStackLayout Spacing="7"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+
+                    <HorizontalStackLayout Spacing="12"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center">
+
+                        <Image Source="logo_instrumentasi_its.png"
+                               WidthRequest="42"
+                               HeightRequest="42"
+                               Aspect="AspectFit"
+                               VerticalOptions="Center" />
+
+                        <Label Text="Departemen Teknik Instrumentasi ITS"
+                               FontFamily="Poppins"
+                               FontSize="20"
+                               TextColor="#124483"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="14"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center">
+
+                        <Label Text="M. Rohim Tri Anggara"
+                               FontFamily="Poppins"
+                               FontSize="15"
+                               TextColor="#124483"
+                               VerticalOptions="Center" />
+
+                        <Image Source="icon_instagram.png"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               Aspect="AspectFit"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnInstagramTapped" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <Image Source="icon_whatsapp.png"
+                               WidthRequest="30"
+                               HeightRequest="30"
+                               Aspect="AspectFit"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnWhatsappTapped" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+    </Grid>
+</ContentPage>
